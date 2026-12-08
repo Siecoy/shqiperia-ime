@@ -1,101 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- v1: page metadata. charset = letters like ë work, viewport = page scales on phones -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explore destinations in Albania – Shqipëria Ime</title>
-  <!-- the description shows in Google results under the title -->
-  <meta name="description" content="Search, filter and sort Albanian destinations by category, region, price and rating.">
+  <meta name="description" content="Search, filter and sort 16 Albanian destinations by category, region, price and rating.">
+  <meta name="theme-color" content="#0e5e6f">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
-  <!-- v2: the stylesheet link is added here -->
-  <!-- v3: the script tags are added here -->
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- keyboard users can jump straight to the content -->
   <a class="skip-link" href="#main">Skip to main content</a>
-  <!-- header: logo + main navigation (the same on every page of this part) -->
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <img src="img/logo.svg" alt="" width="40" height="40">
-      <span>Shqipëria <strong>Ime</strong></span>
-    </a>
-    <!-- aria-current="page" marks the page you are on, for screen readers and later for CSS -->
-    <nav aria-label="Main navigation">
-      <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="explore.html" aria-current="page">Explore</a></li>
-          <li><a href="favorites.html">Favorites</a></li>
-          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
-      </ul>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Shqipëria <strong>Ime</strong></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html" aria-current="page">Explore</a></li>
+        <li><a href="favorites.html">Favorites</a></li>
+        <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- main: the content of this page. Only one <main> per page -->
   <main id="main">
-    <h1>Explore destinations</h1>
-    <p>Search by name or town, filter by category and region, and sort by price or rating.</p>
+    <div class="page-head">
+      <div class="container">
+        <h1>Explore destinations</h1>
+        <p>Search by name or town, filter by category and region, and sort by price or rating.</p>
+      </div>
+    </div>
 
-    <!-- filter form: every field has a <label>, so screen readers know what it is -->
-    <form id="filters" role="search" aria-label="Filter destinations">
-      <label for="search">Search</label>
-      <input id="search" name="q" type="search" placeholder="Name or location, e.g. Vlorë">
+    <div class="container section">
+      <form id="filters" class="filters" role="search" aria-label="Filter destinations">
+        <div class="field field-search">
+          <label for="search">Search</label>
+          <input id="search" name="q" type="search" placeholder="Name or location, e.g. Vlorë">
+        </div>
+        <div class="field">
+          <label for="region">Region</label>
+          <select id="region" name="region">
+            <option value="all">All regions</option>
+            <option value="Central">Central</option>
+            <option value="East">East</option>
+            <option value="North">North</option>
+            <option value="Riviera">Riviera</option>
+            <option value="South">South</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="rating-desc">Rating: high to low</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </div>
+        <fieldset class="chips">
+          <legend>Category</legend>
+          <div class="chip-row" id="category-chips">
+            <label class="chip"><input type="radio" name="category" value="all" checked><span>All</span></label>
+            <label class="chip"><input type="radio" name="category" value="Beach"><span>Beach</span></label>
+            <label class="chip"><input type="radio" name="category" value="City"><span>City</span></label>
+            <label class="chip"><input type="radio" name="category" value="History"><span>History</span></label>
+            <label class="chip"><input type="radio" name="category" value="Mountain"><span>Mountain</span></label>
+            <label class="chip"><input type="radio" name="category" value="Nature"><span>Nature</span></label>
+          </div>
+        </fieldset>
+        <button type="button" id="reset-filters" class="btn btn-outline btn-small">Reset filters</button>
+      </form>
 
-      <label for="region">Region</label>
-      <select id="region" name="region">
-        <option value="all">All regions</option>
-        <option value="Central">Central</option>
-        <option value="East">East</option>
-        <option value="North">North</option>
-        <option value="Riviera">Riviera</option>
-        <option value="South">South</option>
-      </select>
-
-      <label for="sort">Sort by</label>
-      <select id="sort" name="sort">
-        <option value="rating-desc">Rating: high to low</option>
-        <option value="price-asc">Price: low to high</option>
-        <option value="price-desc">Price: high to low</option>
-        <option value="name-asc">Name: A–Z</option>
-      </select>
-
-      <!-- fieldset + legend group the category radio buttons under one name -->
-      <fieldset>
-        <legend>Category</legend>
-        <label><input type="radio" name="category" value="all" checked> All</label>
-        <label><input type="radio" name="category" value="Beach"> Beach</label>
-        <label><input type="radio" name="category" value="City"> City</label>
-        <label><input type="radio" name="category" value="History"> History</label>
-        <label><input type="radio" name="category" value="Mountain"> Mountain</label>
-        <label><input type="radio" name="category" value="Nature"> Nature</label>
-      </fieldset>
-      <button type="button" id="reset-filters">Reset filters</button>
-    </form>
-
-    <!-- aria-live: screen readers announce the new count when the results change (from v4) -->
-    <p id="result-count" aria-live="polite">2 of 15 destinations</p>
-    <div id="results" class="card-grid">
-        <!-- v1: one static example card. From v3 on, cards are created by JavaScript from the data array -->
-        <article class="card">
-          <p class="card-meta"><span class="tag">Beach</span> Riviera · Sarandë</p>
-          <h3><a href="destination.html?id=ksamil">Ksamil</a></h3>
-          <p class="price">€60 / room / night</p>
-          <p class="rating">★ 4.6</p>
-        </article>
-        <!-- v1: one static example card. From v3 on, cards are created by JavaScript from the data array -->
-        <article class="card">
-          <p class="card-meta"><span class="tag">City</span> North · Shkodër</p>
-          <h3><a href="destination.html?id=shkoder">Shkodër</a></h3>
-          <p class="price">€35 / room / night</p>
-          <p class="rating">★ 4.4</p>
-        </article>
+      <p id="result-count" class="result-count" aria-live="polite">2 of 15 destinations</p>
+      <div id="results" class="card-grid">
+          <article class="card">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <p class="card-meta"><span class="tag">Beach</span><span>Riviera · Sarandë</span></p>
+              <h3><a class="card-title-link" href="destination.html?id=ksamil">Ksamil</a></h3>
+              <div class="card-footer">
+                <span class="price">€60.00 <small>/ room / night</small></span>
+                <span class="rating">★ 4.6</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <p class="card-meta"><span class="tag">City</span><span>North · Shkodër</span></p>
+              <h3><a class="card-title-link" href="destination.html?id=shkoder">Shkodër</a></h3>
+              <div class="card-footer">
+                <span class="price">€35.00 <small>/ room / night</small></span>
+                <span class="rating">★ 4.4</span>
+              </div>
+            </div>
+          </article>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
-    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Shqipëria Ime</p>
+        <p>Plan your trip around Albania: find destinations, build an itinerary and estimate the cost.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="favorites.html">Favorites</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">About this project</h2>
+        <p>ISTE-140 Web &amp; Mobile I final project, Fall 2026. Prices are estimates for planning only, no real bookings are made.</p>
+        
+      </div>
+    </div>
+    <p class="container copyright">&copy; 2026 Shqipëria Ime · Rubin Shatku &amp; Kujtim Alimehmeti</p>
   </footer>
+
+  <div id="message" class="toast" role="status"></div>
 </body>
 </html>

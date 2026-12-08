@@ -1,130 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- v1: page metadata. charset = letters like ë work, viewport = page scales on phones -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shqipëria Ime – Discover Albania and plan your trip</title>
-  <!-- the description shows in Google results under the title -->
   <meta name="description" content="Discover the best destinations in Albania, build a multi-stop itinerary and estimate your travel budget.">
+  <meta name="theme-color" content="#0e5e6f">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
-  <!-- v2: the stylesheet link is added here -->
-  <!-- v3: the script tags are added here -->
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- keyboard users can jump straight to the content -->
   <a class="skip-link" href="#main">Skip to main content</a>
-  <!-- header: logo + main navigation (the same on every page of this part) -->
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <img src="img/logo.svg" alt="" width="40" height="40">
-      <span>Shqipëria <strong>Ime</strong></span>
-    </a>
-    <!-- aria-current="page" marks the page you are on, for screen readers and later for CSS -->
-    <nav aria-label="Main navigation">
-      <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="explore.html">Explore</a></li>
-          <li><a href="favorites.html">Favorites</a></li>
-          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
-      </ul>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Shqipëria <strong>Ime</strong></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="favorites.html">Favorites</a></li>
+        <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- main: the content of this page. Only one <main> per page -->
   <main id="main">
-    <!-- hero: the first thing visitors see, with a search form that sends ?q= to Explore -->
     <section class="hero">
-      <p class="eyebrow">Mirë se vini · Welcome</p>
-      <h1>Discover Albania, one stop at a time</h1>
-      <p>From the Accursed Mountains to the Ionian Sea, plan your Albanian trip in minutes.</p>
-      <form action="explore.html" method="get" role="search">
-        <label for="hero-q">Search destinations</label>
-        <input id="hero-q" name="q" type="search" placeholder="Try Berat, beach, Shkodër">
-        <button type="submit">Search</button>
-      </form>
+      <div class="container hero-content">
+        <p class="eyebrow">Mirë se vini · Welcome</p>
+        <h1>Discover Albania, one stop at a time</h1>
+        <p class="hero-text">From the Accursed Mountains to the Ionian Sea, plan your Albanian trip in minutes.</p>
+        <form class="hero-search" action="explore.html" method="get" role="search">
+          <label for="hero-q" class="sr-only">Search destinations</label>
+          <input id="hero-q" name="q" type="search" placeholder="Try Berat, beach, Shkodër…">
+          <button class="btn btn-accent" type="submit">Search</button>
+        </form>
+      </div>
     </section>
 
-    <!-- categories: each link opens Explore with that category selected -->
-    <section aria-labelledby="cat-title">
+    <section class="section container" aria-labelledby="cat-title">
       <h2 id="cat-title">Explore by category</h2>
       <ul class="category-grid">
-        <li>
-          <a href="explore.html?category=Beach">
-            <img src="img/icons/beach.svg" alt="" width="48" height="48">
-            <span>Beach</span>
-          </a>
-        </li>
-        <li>
-          <a href="explore.html?category=Mountain">
-            <img src="img/icons/mountain.svg" alt="" width="48" height="48">
-            <span>Mountain</span>
-          </a>
-        </li>
-        <li>
-          <a href="explore.html?category=History">
-            <img src="img/icons/history.svg" alt="" width="48" height="48">
-            <span>History</span>
-          </a>
-        </li>
-        <li>
-          <a href="explore.html?category=City">
-            <img src="img/icons/city.svg" alt="" width="48" height="48">
-            <span>City</span>
-          </a>
-        </li>
-        <li>
-          <a href="explore.html?category=Nature">
-            <img src="img/icons/nature.svg" alt="" width="48" height="48">
-            <span>Nature</span>
-          </a>
-        </li>
+          <li>
+            <a class="category-card" href="explore.html?category=Beach">
+              <img src="img/icons/beach.svg" alt="" width="48" height="48">
+              <span>Beach</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="explore.html?category=Mountain">
+              <img src="img/icons/mountain.svg" alt="" width="48" height="48">
+              <span>Mountain</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="explore.html?category=History">
+              <img src="img/icons/history.svg" alt="" width="48" height="48">
+              <span>History</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="explore.html?category=City">
+              <img src="img/icons/city.svg" alt="" width="48" height="48">
+              <span>City</span>
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="explore.html?category=Nature">
+              <img src="img/icons/nature.svg" alt="" width="48" height="48">
+              <span>Nature</span>
+            </a>
+          </li>
       </ul>
     </section>
 
-    <section aria-labelledby="featured-title">
-      <h2 id="featured-title">Top-rated destinations</h2>
-      <div id="featured-grid" class="card-grid">
-        <!-- v1: one static example card. From v3 on, cards are created by JavaScript from the data array -->
-        <article class="card">
-          <p class="card-meta"><span class="tag">Mountain</span> North · Shkodër</p>
-          <h3><a href="destination.html?id=theth">Theth</a></h3>
-          <p class="price">€30 / room / night</p>
-          <p class="rating">★ 4.9</p>
-        </article>
-        <!-- v1: one static example card. From v3 on, cards are created by JavaScript from the data array -->
-        <article class="card">
-          <p class="card-meta"><span class="tag">History</span> Central · Berat</p>
-          <h3><a href="destination.html?id=berat">Berat</a></h3>
-          <p class="price">€35 / room / night</p>
-          <p class="rating">★ 4.8</p>
-        </article>
+    <section class="section section-alt" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-title">Top-rated destinations</h2>
+          <a class="link-arrow" href="explore.html">See all destinations</a>
+        </div>
+        <div id="featured-grid" class="card-grid" aria-live="polite">
+          <article class="card">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <p class="card-meta"><span class="tag">Mountain</span><span>North · Shkodër</span></p>
+              <h3><a class="card-title-link" href="destination.html?id=theth">Theth</a></h3>
+              <div class="card-footer">
+                <span class="price">€30.00 <small>/ room / night</small></span>
+                <span class="rating">★ 4.9</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <p class="card-meta"><span class="tag">History</span><span>Central · Berat</span></p>
+              <h3><a class="card-title-link" href="destination.html?id=berat">Berat</a></h3>
+              <div class="card-footer">
+                <span class="price">€35.00 <small>/ room / night</small></span>
+                <span class="rating">★ 4.8</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-      <a href="explore.html">See all destinations</a>
     </section>
 
-    <!-- promotional content (required on the home page by the brief) -->
-    <section aria-labelledby="promo-title">
-      <p class="eyebrow">Trip idea</p>
-      <h2 id="promo-title">A 7-day southern loop</h2>
-      <p>Berat, Gjirokastër and Ksamil: two UNESCO towns and the best beach of the south.</p>
+    <section class="section container" aria-labelledby="promo-title">
+      <div class="promo">
+        <div>
+          <p class="eyebrow">Trip idea</p>
+          <h2 id="promo-title">A 7-day southern loop</h2>
+          <p>Berat, Gjirokastër and Ksamil: two UNESCO towns and the best beach of the south. Add the stops to your planner and see the budget instantly.</p>
+          <a class="btn btn-primary" href="explore.html">Explore the southern towns</a>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="how-title">
+    <section class="section container" aria-labelledby="how-title">
       <h2 id="how-title">How it works</h2>
-      <!-- an ordered list, because the steps have an order -->
-      <ol>
-        <li><h3>Explore</h3><p>Search and filter destinations by category, region, price and rating.</p></li>
-        <li><h3>Plan</h3><p>Add stops, choose nights and activities, set your dates and group size.</p></li>
-        <li><h3>Budget</h3><p>See all costs and get a warning if you go over budget.</p></li>
+      <ol class="steps">
+        <li><h3>Explore</h3><p>Search and filter 15 destinations by category, region, price and rating.</p></li>
+        <li><h3>Plan</h3><p>Add stops, choose nights and activities, and set your dates and group size.</p></li>
+        <li><h3>Budget</h3><p>See accommodation, activities and transport costs and get a warning if you go over budget.</p></li>
       </ol>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="blog-title">
+      <div class="container blog-teaser">
+        <h2 id="blog-title">Read our travel guides</h2>
+        <p>Practical guides about buses, seasons and hidden beaches are on our travel blog.</p>
+        <a class="btn btn-outline" href="https://kujtim.webandmobile.site">Visit the travel blog</a>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
-    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Shqipëria Ime</p>
+        <p>Plan your trip around Albania: find destinations, build an itinerary and estimate the cost.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="favorites.html">Favorites</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">About this project</h2>
+        <p>ISTE-140 Web &amp; Mobile I final project, Fall 2026. Prices are estimates for planning only, no real bookings are made.</p>
+        
+      </div>
+    </div>
+    <p class="container copyright">&copy; 2026 Shqipëria Ime · Rubin Shatku &amp; Kujtim Alimehmeti</p>
   </footer>
+
+  <div id="message" class="toast" role="status"></div>
 </body>
 </html>
