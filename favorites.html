@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/main.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/favorites.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -29,7 +30,7 @@
         <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="explore.html">Explore</a></li>
-        <li><a href="favorites.html" aria-current="page">Favorites</a></li>
+        <li><a href="favorites.html" aria-current="page">Favorites <span class="badge" data-fav-count aria-label="saved favorites">0</span></a></li>
         <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
@@ -46,19 +47,22 @@
 
     <div class="container section">
       <div class="section-head">
-        <p id="fav-count-text" class="result-count" aria-live="polite">0 saved destinations</p>
-        <button type="button" id="clear-favorites" class="btn btn-outline btn-small" disabled>Clear all</button>
+        <p id="fav-count-text" class="result-count" aria-live="polite"></p>
+        <button type="button" id="clear-favorites" class="btn btn-outline btn-small">Clear all</button>
       </div>
       <div id="favorites-grid" class="card-grid">
-        <div class="empty-state">
-          <img src="img/icons/compass.svg" alt="" width="72" height="72">
-          <h3>No favorites yet</h3>
-          <p>Tap the heart on any destination to save it here.</p>
-          <a class="btn btn-primary" href="explore.html">Explore destinations</a>
-        </div>
+        <p class="loading">Loading favorites…</p>
       </div>
     </div>
 
+    <dialog id="clear-dialog" class="confirm-dialog" aria-labelledby="clear-title">
+      <h2 id="clear-title">Remove all favorites?</h2>
+      <p>This cannot be undone.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="cancel-clear">Cancel</button>
+        <button type="button" class="btn btn-accent" id="confirm-clear">Remove all</button>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">

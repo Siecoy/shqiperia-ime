@@ -7,3 +7,4 @@ topRated.sort(function (a, b) {
 
 const featured = topRated.slice(0, 8);
 featuredContainer.innerHTML = featured.map(createCardHtml).join("");
+addFavoriteListeners();

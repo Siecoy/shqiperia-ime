@@ -26,12 +26,42 @@ function emptyStateHtml(title, text, buttonHtml) {
     </div>`;
 }
 
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+function isFavorite(id) {
+  return favorites.includes(id);
+}
+
+function saveFavorites() {
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+  updateFavoriteCount();
+}
+
+function toggleFavorite(id) {
+  if (isFavorite(id)) {
+    favorites.splice(favorites.indexOf(id), 1);
+  } else {
+    favorites.push(id);
+  }
+  saveFavorites();
+}
+
+function updateFavoriteCount() {
+  document.querySelectorAll("[data-fav-count]").forEach(function (badge) {
+    badge.textContent = favorites.length;
+    badge.hidden = favorites.length === 0;
+  });
+}
+
 function createCardHtml(destination) {
   return `
     <article class="card">
       <div class="card-media">
         <img src="${destination.images[0]}" alt="${destination.alts[0]}" width="800" height="533" loading="lazy">
       </div>
+      <button type="button" class="icon-btn fav-button" data-id="${destination.id}" aria-pressed="${isFavorite(destination.id)}" aria-label="Save to favorites: ${destination.name}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6h.1c.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      </button>
       <div class="card-body">
         <p class="card-meta"><span class="tag">${destination.category}</span> <span>${destination.region} · ${destination.location}</span></p>
         <h3><a class="card-title-link" href="destination.html?id=${destination.id}">${destination.name}</a></h3>
@@ -42,3 +72,37 @@ function createCardHtml(destination) {
       </div>
     </article>`;
 }
+
+function addFavoriteListeners(afterClick) {
+  document.querySelectorAll(".fav-button").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const destination = findDestination(button.dataset.id);
+      toggleFavorite(destination.id);
+      button.setAttribute("aria-pressed", isFavorite(destination.id));
+
+      if (isFavorite(destination.id)) {
+        showMessage(destination.name + " saved to favorites");
+      } else {
+        showMessage(destination.name + " removed from favorites");
+      }
+
+      if (afterClick) {
+        afterClick();
+      }
+    });
+  });
+}
+
+const messageBox = document.querySelector("#message");
+let messageTimer;
+
+function showMessage(text) {
+  messageBox.textContent = text;
+  messageBox.classList.add("show");
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(function () {
+    messageBox.classList.remove("show");
+  }, 2500);
+}
+
+updateFavoriteCount();

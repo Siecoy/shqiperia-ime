@@ -30,7 +30,7 @@
         <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="explore.html">Explore</a></li>
-        <li><a href="favorites.html">Favorites</a></li>
+        <li><a href="favorites.html">Favorites <span class="badge" data-fav-count aria-label="saved favorites">0</span></a></li>
         <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
@@ -42,6 +42,13 @@
       <p class="loading">Loading destination…</p>
     </div>
 
+    <dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">&times;</button>
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image">&#8249;</button>
+      <img id="lightbox-img" src="" alt="">
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next image">&#8250;</button>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </dialog>
   </main>
 
   <footer class="site-footer">
