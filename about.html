@@ -5,83 +5,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About, FAQ and contact – Shqipëria Ime</title>
   <meta name="description" content="About the Shqipëria Ime travel planner, frequently asked questions and a contact form for trip inquiries.">
+  <meta name="theme-color" content="#0e5e6f">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/planner.css">
+  <script src="js/trip.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
-    <a class="brand" href="planner.html">
-      <img src="img/logo.svg" alt="" width="40" height="40">
-      <span>Shqipëria <strong>Ime</strong></span>
-    </a>
-    <nav aria-label="Main navigation">
-      <ul>
-          <li><a href="planner.html">Trip planner</a></li>
-          <li><a href="budget.html">Budget</a></li>
-          <li><a href="about.html" aria-current="page">About &amp; Contact</a></li>
-          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
-      </ul>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="planner.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Shqipëria <strong>Ime</strong></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="planner.html">Trip planner</a></li>
+        <li><a href="budget.html">Budget</a></li>
+        <li><a href="about.html" aria-current="page">About & Contact</a></li>
+        <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <h1>About &amp; Contact</h1>
+    <div class="page-head">
+      <div class="container">
+        <h1>About &amp; Contact</h1>
+        <p>Who we are, common questions, and how to reach us.</p>
+      </div>
+    </div>
 
-    <section aria-labelledby="about-title">
-      <h2 id="about-title">About Shqipëria Ime</h2>
-      <p>Shqipëria Ime ("My Albania") is a student project that helps travelers plan a trip around Albania, from finding places to estimating the cost.</p>
-      <p>All prices are estimates in euro. No real bookings or payments are made.</p>
-    </section>
+    <div class="container section about-grid">
+      <section aria-labelledby="about-title">
+        <h2 id="about-title">About Shqipëria Ime</h2>
+        <p>Shqipëria Ime ("My Albania") is a student project that helps travelers plan a trip around Albania. Official tourism sites show beautiful places but give little help with route planning and cost, so we combined both in one simple tool.</p>
+        <p>All prices are estimates in euro based on typical 2026 guesthouse rates, entry tickets and tours. No real bookings or payments are made.</p>
 
-    <section aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently asked questions</h2>
-      <details>
-        <summary>Do I need an account?</summary>
-        <p>No. Your favorites and itinerary are stored in your own browser.</p>
-      </details>
-      <details>
-        <summary>How is the transport cost calculated?</summary>
-        <p>We measure the distance between your stops, starting and ending in Tirana, and multiply it by the cost per km of the transport you choose.</p>
-      </details>
-      <details>
-        <summary>Why does accommodation depend on travelers?</summary>
-        <p>We count one room per two travelers. Three travelers need two rooms.</p>
-      </details>
-    </section>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. Your favorites and itinerary are stored in your own browser (localStorage). Clearing your browser data removes them.</p>
+          </details>
+          <details>
+            <summary>How is the transport cost calculated?</summary>
+            <p>We measure the straight-line distance between your stops, starting and ending in Tirana, add 30% for winding roads and multiply by the cost per km of the transport you choose.</p>
+          </details>
+          <details>
+            <summary>Why does accommodation depend on travelers?</summary>
+            <p>We assume one room per two travelers. Three travelers need two rooms, so the price per night is doubled.</p>
+          </details>
+          <details>
+            <summary>What currency do you use?</summary>
+            <p>Euro. Many places in Albania accept euro, but you will usually get a better price paying in lek.</p>
+          </details>
+        </div>
+      </section>
 
-    <section aria-labelledby="contact-title">
-      <h2 id="contact-title">Send us a trip inquiry</h2>
-      <form id="contact-form">
-        <label for="c-name">Full name</label>
-        <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2">
+      <section class="panel" aria-labelledby="contact-title">
+        <h2 id="contact-title">Send us a trip inquiry</h2>
+        <form id="contact-form" class="form-stack">
+          <div class="field">
+            <label for="c-name">Full name</label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="c-name-error">
+            <p class="error" id="c-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-error">
+            <p class="error" id="c-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="c-phone">Phone <span class="optional">(optional)</span></label>
+            <input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+355 69 123 4567" aria-describedby="c-phone-error">
+            <p class="error" id="c-phone-error"></p>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="c-month">Travel month</label>
+              <input id="c-month" name="month" type="month" required aria-describedby="c-month-error">
+              <p class="error" id="c-month-error"></p>
+            </div>
+            <div class="field">
+              <label for="c-travelers">Travelers</label>
+              <input id="c-travelers" name="travelers" type="number" min="1" max="12" value="2" required aria-describedby="c-travelers-error">
+              <p class="error" id="c-travelers-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-topic">Interest</label>
+            <select id="c-topic" name="topic">
+              <option>General question</option>
+              <option>Beach holiday</option>
+              <option>Hiking in the north</option>
+              <option>Culture &amp; history</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="5" required minlength="20" maxlength="1000" aria-describedby="c-message-error"></textarea>
+            <p class="error" id="c-message-error"></p>
+          </div>
+          <div class="field field-check">
+            <input id="c-consent" name="consent" type="checkbox" required aria-describedby="c-consent-error">
+            <label for="c-consent">I agree that my message is stored for this demo (no real data, please).</label>
+            <p class="error" id="c-consent-error"></p>
+          </div>
+          <button class="btn btn-primary" type="submit">Send inquiry</button>
+          <p class="form-status" id="contact-status" role="status"></p>
+        </form>
+      </section>
+    </div>
 
-        <label for="c-email">Email</label>
-        <input id="c-email" name="email" type="email" autocomplete="email" required>
-
-        <label for="c-phone">Phone (optional)</label>
-        <input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+355 69 123 4567">
-
-        <label for="c-month">Travel month</label>
-        <input id="c-month" name="month" type="month" required>
-
-        <label for="c-travelers">Travelers</label>
-        <input id="c-travelers" name="travelers" type="number" min="1" max="12" value="2" required>
-
-        <label for="c-message">Message</label>
-        <textarea id="c-message" name="message" rows="5" required minlength="20"></textarea>
-
-        <input id="c-consent" name="consent" type="checkbox" required>
-        <label for="c-consent">I agree that my message is stored for this demo.</label>
-
-        <button type="submit">Send inquiry</button>
-      </form>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
-    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Shqipëria Ime</p>
+        <p>Plan your trip around Albania: find destinations, build an itinerary and estimate the cost.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Pages</h2>
+        <ul>
+          <li><a href="planner.html">Trip planner</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="about.html">About & Contact</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">About this project</h2>
+        <p>ISTE-140 Web &amp; Mobile I final project, Fall 2026. Prices are estimates for planning only, no real bookings are made.</p>
+        
+      </div>
+    </div>
+    <p class="container copyright">&copy; 2026 Shqipëria Ime · Rubin Shatku &amp; Kujtim Alimehmeti</p>
   </footer>
+
+  <div id="message" class="toast" role="status"></div>
 </body>
 </html>
