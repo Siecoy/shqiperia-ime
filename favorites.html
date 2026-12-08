@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- v1: page metadata. charset = letters like ë work, viewport = page scales on phones -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your favorite destinations – Shqipëria Ime</title>
+  <!-- the description shows in Google results under the title -->
+  <meta name="description" content="Destinations you saved as favorites while exploring Albania.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <!-- v2: the stylesheet link is added here -->
+  <!-- v3: the script tags are added here -->
+</head>
+<body>
+  <!-- keyboard users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- header: logo + main navigation (the same on every page of this part) -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Shqipëria <strong>Ime</strong></span>
+    </a>
+    <!-- aria-current="page" marks the page you are on, for screen readers and later for CSS -->
+    <nav aria-label="Main navigation">
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="favorites.html" aria-current="page">Favorites</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- main: the content of this page. Only one <main> per page -->
+  <main id="main">
+    <h1>Favorites</h1>
+    <p>Places you saved with the heart button. They stay here after you close the browser.</p>
+
+    <p id="fav-count-text" aria-live="polite">0 saved destinations</p>
+    <button type="button" id="clear-favorites" disabled>Clear all</button>
+
+    <div id="favorites-grid" class="card-grid">
+      <!-- empty state: what the page shows when nothing is saved yet -->
+      <div class="empty-state">
+        <img src="img/icons/compass.svg" alt="" width="72" height="72">
+        <h2>No favorites yet</h2>
+        <p>Tap the heart on any destination to save it here.</p>
+        <a href="explore.html">Explore destinations</a>
+      </div>
+    </div>
+
+    <!-- confirmation dialog for "Clear all" (opened by JavaScript in v4) -->
+    <dialog id="clear-dialog" aria-labelledby="clear-title">
+      <h2 id="clear-title">Remove all favorites?</h2>
+      <p>This cannot be undone.</p>
+      <button type="button" id="cancel-clear">Cancel</button>
+      <button type="button" id="confirm-clear">Remove all</button>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
+    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+  </footer>
+</body>
+</html>

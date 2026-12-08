@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- v1: page metadata. charset = letters like ë work, viewport = page scales on phones -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore destinations in Albania – Shqipëria Ime</title>
+  <!-- the description shows in Google results under the title -->
+  <meta name="description" content="Search, filter and sort Albanian destinations by category, region, price and rating.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <!-- v2: the stylesheet link is added here -->
+  <!-- v3: the script tags are added here -->
+</head>
+<body>
+  <!-- keyboard users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- header: logo + main navigation (the same on every page of this part) -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Shqipëria <strong>Ime</strong></span>
+    </a>
+    <!-- aria-current="page" marks the page you are on, for screen readers and later for CSS -->
+    <nav aria-label="Main navigation">
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html" aria-current="page">Explore</a></li>
+          <li><a href="favorites.html">Favorites</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- main: the content of this page. Only one <main> per page -->
+  <main id="main">
+    <h1>Explore destinations</h1>
+    <p>Search by name or town, filter by category and region, and sort by price or rating.</p>
+
+    <!-- filter form: every field has a <label>, so screen readers know what it is -->
+    <form id="filters" role="search" aria-label="Filter destinations">
+      <label for="search">Search</label>
+      <input id="search" name="q" type="search" placeholder="Name or location, e.g. Vlorë">
+
+      <label for="region">Region</label>
+      <select id="region" name="region">
+        <option value="all">All regions</option>
+        <option value="Central">Central</option>
+        <option value="East">East</option>
+        <option value="North">North</option>
+        <option value="Riviera">Riviera</option>
+        <option value="South">South</option>
+      </select>
+
+      <label for="sort">Sort by</label>
+      <select id="sort" name="sort">
+        <option value="rating-desc">Rating: high to low</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name-asc">Name: A–Z</option>
+      </select>
+
+      <!-- fieldset + legend group the category radio buttons under one name -->
+      <fieldset>
+        <legend>Category</legend>
+        <label><input type="radio" name="category" value="all" checked> All</label>
+        <label><input type="radio" name="category" value="Beach"> Beach</label>
+        <label><input type="radio" name="category" value="City"> City</label>
+        <label><input type="radio" name="category" value="History"> History</label>
+        <label><input type="radio" name="category" value="Mountain"> Mountain</label>
+        <label><input type="radio" name="category" value="Nature"> Nature</label>
+      </fieldset>
+      <button type="button" id="reset-filters">Reset filters</button>
+    </form>
+
+    <!-- aria-live: screen readers announce the new count when the results change (from v4) -->
+    <p id="result-count" aria-live="polite">2 of 15 destinations</p>
+    <div id="results" class="card-grid">
+        <!-- v1: one static example card. From v3 on, cards are created by JavaScript from the data array -->
+        <article class="card">
+          <p class="card-meta"><span class="tag">Beach</span> Riviera · Sarandë</p>
+          <h3><a href="destination.html?id=ksamil">Ksamil</a></h3>
+          <p class="price">€60 / room / night</p>
+          <p class="rating">★ 4.6</p>
+        </article>
+        <!-- v1: one static example card. From v3 on, cards are created by JavaScript from the data array -->
+        <article class="card">
+          <p class="card-meta"><span class="tag">City</span> North · Shkodër</p>
+          <h3><a href="destination.html?id=shkoder">Shkodër</a></h3>
+          <p class="price">€35 / room / night</p>
+          <p class="rating">★ 4.4</p>
+        </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
+    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+  </footer>
+</body>
+</html>

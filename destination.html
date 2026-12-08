@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- v1: page metadata. charset = letters like ë work, viewport = page scales on phones -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destination details – Shqipëria Ime</title>
+  <!-- the description shows in Google results under the title -->
+  <meta name="description" content="Description, photo gallery, activities and estimated costs for a destination in Albania.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <!-- v2: the stylesheet link is added here -->
+  <!-- v3: the script tags are added here -->
+</head>
+<body>
+  <!-- keyboard users can jump straight to the content -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- header: logo + main navigation (the same on every page of this part) -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Shqipëria <strong>Ime</strong></span>
+    </a>
+    <!-- aria-current="page" marks the page you are on, for screen readers and later for CSS -->
+    <nav aria-label="Main navigation">
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="favorites.html">Favorites</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- main: the content of this page. Only one <main> per page -->
+  <main id="main">
+    <!-- v1: static example for Berat. From v3 on, this page is filled from the data using ?id= in the address -->
+    <nav aria-label="Breadcrumb">
+      <ol><li><a href="explore.html">Explore</a></li><li aria-current="page">Berat</li></ol>
+    </nav>
+
+    <p class="eyebrow">History · Central</p>
+    <h1>Berat</h1>
+
+    <section aria-label="Photo gallery">
+      <!-- v3: the real photos come here. v4: clicking a thumbnail changes the big photo -->
+      <p>[Gallery: main photo and thumbnails]</p>
+    </section>
+
+    <section aria-labelledby="about-dest">
+      <h2 id="about-dest">About Berat</h2>
+      <p>The "city of a thousand windows" is a UNESCO World Heritage town where white Ottoman houses climb the hill to a castle that is still lived in today.</p>
+    </section>
+
+    <section aria-labelledby="activities-title">
+      <h2 id="activities-title">Activities</h2>
+      <ul>
+        <li>Berat Castle &amp; Onufri Museum: €8 per person, about 2 h</li>
+        <li>Osumi Canyon rafting: €45 per person, about 5 h</li>
+        <li>Local winery tasting: €15 per person, about 2 h</li>
+      </ul>
+    </section>
+
+    <!-- aside: related information next to the main content -->
+    <aside aria-labelledby="costs-title">
+      <h2 id="costs-title">Estimated costs</h2>
+      <!-- dl = description list: pairs of a term (dt) and its value (dd) -->
+      <dl>
+        <dt>Location</dt><dd>Berat</dd>
+        <dt>Rating</dt><dd>★ 4.8 / 5</dd>
+        <dt>Best time</dt><dd>Apr–Oct</dd>
+        <dt>Room</dt><dd>€35 per night</dd>
+      </dl>
+      <button type="button" id="fav-btn">♡ Save to favorites</button>
+    </aside>
+
+    <!-- dialog: the photo viewer (lightbox). It stays hidden until JavaScript opens it in v4 -->
+    <dialog id="lightbox" aria-label="Image viewer">
+      <button type="button" id="lightbox-close" aria-label="Close image viewer">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
+    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+  </footer>
+</body>
+</html>
