@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/planner.css">
   <script src="js/trip.js" defer></script>
+  <script src="js/planner.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -80,21 +81,17 @@
           <form id="add-stop-form" class="add-stop">
             <label for="add-destination">Add a destination</label>
             <div class="inline-field">
-              <select id="add-destination" name="destination">
-                <option value="berat">Berat (History, €35.00/night)</option>
-              </select>
+              <select id="add-destination" name="destination"></select>
               <button class="btn btn-accent" type="submit" id="add-stop-button">Add stop</button>
             </div>
           </form>
-          <ol id="itinerary-list" class="itinerary-list" aria-live="polite">
-            <li class="muted">Your itinerary is empty.</li>
-          </ol>
+          <ol id="itinerary-list" class="itinerary-list" aria-live="polite"></ol>
         </section>
       </div>
 
       <aside class="panel summary" aria-labelledby="summary-title">
         <h2 id="summary-title">Live summary</h2>
-        <div id="planner-summary"><p class="muted">Total: €0.00</p></div>
+        <div id="planner-summary"></div>
         <a class="btn btn-primary btn-block" href="budget.html">Open budget calculator</a>
       </aside>
     </div>
