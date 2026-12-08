@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip planner – Shqipëria Ime</title>
+  <meta name="description" content="Build your Albania itinerary: set dates and travelers, add destinations, nights and activities.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="planner.html">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Shqipëria <strong>Ime</strong></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+          <li><a href="planner.html" aria-current="page">Trip planner</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Trip planner</h1>
+    <p>Set your dates and group, then add stops. Everything is saved in your browser.</p>
+
+    <section aria-labelledby="trip-title">
+      <h2 id="trip-title">1. Trip details</h2>
+      <form id="trip-form">
+        <label for="start-date">Arrival date</label>
+        <input id="start-date" name="startDate" type="date" required aria-describedby="start-date-error">
+        <p class="error" id="start-date-error"></p>
+
+        <label for="end-date">Departure date</label>
+        <input id="end-date" name="endDate" type="date" required aria-describedby="end-date-error">
+        <p class="error" id="end-date-error"></p>
+
+        <label for="travelers">Travelers</label>
+        <input id="travelers" name="travelers" type="number" min="1" max="12" step="1" value="2" required aria-describedby="travelers-error">
+        <p class="error" id="travelers-error"></p>
+
+        <label for="budget">Total budget (€)</label>
+        <input id="budget" name="budget" type="number" min="50" step="10" value="1000" required aria-describedby="budget-error">
+        <p class="error" id="budget-error"></p>
+
+        <button type="submit">Save trip details</button>
+        <p id="trip-status" role="status"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="stops-title">
+      <h2 id="stops-title">2. Itinerary</h2>
+      <form id="add-stop-form">
+        <label for="add-destination">Add a destination</label>
+        <select id="add-destination" name="destination">
+          <option value="berat">Berat (History, €35/night)</option>
+          <option value="theth">Theth (Mountain, €30/night)</option>
+          <option value="ksamil">Ksamil (Beach, €60/night)</option>
+        </select>
+        <button type="submit" id="add-stop-button">Add stop</button>
+      </form>
+      <ol id="itinerary-list">
+        <li>Your itinerary is empty.</li>
+      </ol>
+    </section>
+
+    <aside aria-labelledby="summary-title">
+      <h2 id="summary-title">Live summary</h2>
+      <div id="planner-summary">
+        <p>Total: €0</p>
+      </div>
+      <a href="budget.html">Open budget calculator</a>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
+    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget calculator and trip summary – Shqipëria Ime</title>
+  <meta name="description" content="Estimate accommodation, activities and transport costs for your Albania trip and compare them with your budget.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="planner.html">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Shqipëria <strong>Ime</strong></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+          <li><a href="planner.html">Trip planner</a></li>
+          <li><a href="budget.html" aria-current="page">Budget</a></li>
+          <li><a href="about.html">About &amp; Contact</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Budget calculator</h1>
+    <p>Accommodation depends on nights, activities on the number of travelers. Transport follows your route from Tirana and back.</p>
+
+    <section aria-labelledby="transport-title">
+      <h2 id="transport-title">Transport</h2>
+      <form id="transport-form">
+        <fieldset>
+          <legend>How will you travel?</legend>
+          <label><input type="radio" name="transport" value="bus" checked> Bus / furgon (€0.05 per km per traveler)</label>
+          <label><input type="radio" name="transport" value="car"> Own car (fuel €0.11 per km, 1 car per 4 travelers)</label>
+          <label><input type="radio" name="transport" value="rental"> Rental car (€35 per day + fuel)</label>
+        </fieldset>
+      </form>
+    </section>
+
+    <section aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title">Cost breakdown</h2>
+      <table id="cost-table">
+        <caption>Costs per stop (example for 2 travelers)</caption>
+        <thead>
+          <tr><th scope="col">Stop</th><th scope="col">Nights × rooms × price</th><th scope="col">Accommodation</th><th scope="col">Activities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Berat</td><td>2 × 1 × €35</td><td>€70.00</td><td>€16.00</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Total</td><td>€86.00</td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section aria-labelledby="tripsum-title">
+      <h2 id="tripsum-title">Trip summary</h2>
+      <div id="trip-summary"><p>Your summary appears here once you add stops.</p></div>
+      <button type="button" id="print-btn">Print summary</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
+    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+  </footer>
+</body>
+</html>

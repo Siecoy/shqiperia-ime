@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About, FAQ and contact – Shqipëria Ime</title>
+  <meta name="description" content="About the Shqipëria Ime travel planner, frequently asked questions and a contact form for trip inquiries.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="planner.html">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Shqipëria <strong>Ime</strong></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul>
+          <li><a href="planner.html">Trip planner</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="about.html" aria-current="page">About &amp; Contact</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>About &amp; Contact</h1>
+
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">About Shqipëria Ime</h2>
+      <p>Shqipëria Ime ("My Albania") is a student project that helps travelers plan a trip around Albania, from finding places to estimating the cost.</p>
+      <p>All prices are estimates in euro. No real bookings or payments are made.</p>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>No. Your favorites and itinerary are stored in your own browser.</p>
+      </details>
+      <details>
+        <summary>How is the transport cost calculated?</summary>
+        <p>We measure the distance between your stops, starting and ending in Tirana, and multiply it by the cost per km of the transport you choose.</p>
+      </details>
+      <details>
+        <summary>Why does accommodation depend on travelers?</summary>
+        <p>We count one room per two travelers. Three travelers need two rooms.</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="contact-title">
+      <h2 id="contact-title">Send us a trip inquiry</h2>
+      <form id="contact-form">
+        <label for="c-name">Full name</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2">
+
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required>
+
+        <label for="c-phone">Phone (optional)</label>
+        <input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+355 69 123 4567">
+
+        <label for="c-month">Travel month</label>
+        <input id="c-month" name="month" type="month" required>
+
+        <label for="c-travelers">Travelers</label>
+        <input id="c-travelers" name="travelers" type="number" min="1" max="12" value="2" required>
+
+        <label for="c-message">Message</label>
+        <textarea id="c-message" name="message" rows="5" required minlength="20"></textarea>
+
+        <input id="c-consent" name="consent" type="checkbox" required>
+        <label for="c-consent">I agree that my message is stored for this demo.</label>
+
+        <button type="submit">Send inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Shqipëria Ime · Plan your trip around Albania. Prices are estimates for planning only.</p>
+    <p>&copy; 2026 Rubin Shatku &amp; Kujtim Alimehmeti · ISTE-140 Web &amp; Mobile I</p>
+  </footer>
+</body>
+</html>
