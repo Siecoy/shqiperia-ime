@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget calculator and trip summary – Shqipëria Ime</title>
+  <meta name="description" content="Estimate accommodation, activities and transport costs for your Albania trip and compare them with your budget.">
+  <meta name="theme-color" content="#0e5e6f">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/planner.css">
+  <script src="js/trip.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="planner.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Shqipëria <strong>Ime</strong></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="planner.html">Trip planner</a></li>
+        <li><a href="budget.html" aria-current="page">Budget</a></li>
+        <li><a href="about.html">About & Contact</a></li>
+        <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Budget calculator</h1>
+        <p>Accommodation depends on nights, activities on the number of travelers. Transport follows your route from Tirana and back.</p>
+      </div>
+    </div>
+
+    <div class="container section budget-layout">
+      <section class="panel" aria-labelledby="transport-title">
+        <h2 id="transport-title">Transport</h2>
+        <form id="transport-form">
+          <fieldset class="radio-cards">
+            <legend class="sr-only">How will you travel?</legend>
+            <label class="radio-card"><input type="radio" name="transport" value="bus" checked>
+              <span><strong>Bus / furgon</strong><small>€0.05 per km per traveler</small></span></label>
+            <label class="radio-card"><input type="radio" name="transport" value="car">
+              <span><strong>Own car</strong><small>Fuel €0.11 per km, 1 car per 4 travelers</small></span></label>
+            <label class="radio-card"><input type="radio" name="transport" value="rental">
+              <span><strong>Rental car</strong><small>€35 per day + fuel, 1 car per 4 travelers</small></span></label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="breakdown-title">
+        <h2 id="breakdown-title">Cost breakdown</h2>
+        <div id="budget-breakdown" aria-live="polite"><p class="muted">The cost table appears here (v4).</p></div>
+      </section>
+
+      <section class="panel trip-summary" aria-labelledby="tripsum-title">
+        <h2 id="tripsum-title">Trip summary</h2>
+        <div id="trip-summary"><p class="muted">Your summary appears here once you add stops.</p></div>
+        <button type="button" class="btn btn-outline" id="print-btn">Print summary</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Shqipëria Ime</p>
+        <p>Plan your trip around Albania: find destinations, build an itinerary and estimate the cost.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Pages</h2>
+        <ul>
+          <li><a href="planner.html">Trip planner</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="about.html">About & Contact</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">About this project</h2>
+        <p>ISTE-140 Web &amp; Mobile I final project, Fall 2026. Prices are estimates for planning only, no real bookings are made.</p>
+        
+      </div>
+    </div>
+    <p class="container copyright">&copy; 2026 Shqipëria Ime · Rubin Shatku &amp; Kujtim Alimehmeti</p>
+  </footer>
+
+  <div id="message" class="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip planner – Shqipëria Ime</title>
+  <meta name="description" content="Build your Albania itinerary: set dates and travelers, add destinations, nights and activities.">
+  <meta name="theme-color" content="#0e5e6f">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/planner.css">
+  <script src="js/trip.js" defer></script>
+  <script src="js/planner.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="planner.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        <span>Shqipëria <strong>Ime</strong></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="planner.html" aria-current="page">Trip planner</a></li>
+        <li><a href="budget.html">Budget</a></li>
+        <li><a href="about.html">About & Contact</a></li>
+        <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Trip planner</h1>
+        <p>Set your dates and group, then add stops. Everything is saved in your browser.</p>
+      </div>
+    </div>
+
+    <div class="container section planner-layout">
+      <div class="planner-main">
+        <section class="panel" aria-labelledby="trip-title">
+          <h2 id="trip-title">1. Trip details</h2>
+          <form id="trip-form" class="form-grid">
+            <div class="field">
+              <label for="start-date">Arrival date</label>
+              <input id="start-date" name="startDate" type="date" required aria-describedby="start-date-error">
+              <p class="error" id="start-date-error"></p>
+            </div>
+            <div class="field">
+              <label for="end-date">Departure date</label>
+              <input id="end-date" name="endDate" type="date" required aria-describedby="end-date-error">
+              <p class="error" id="end-date-error"></p>
+            </div>
+            <div class="field">
+              <label for="travelers">Travelers</label>
+              <input id="travelers" name="travelers" type="number" min="1" max="12" step="1" value="2" required aria-describedby="travelers-error">
+              <p class="error" id="travelers-error"></p>
+            </div>
+            <div class="field">
+              <label for="budget">Total budget (€)</label>
+              <input id="budget" name="budget" type="number" min="50" step="10" value="1000" required aria-describedby="budget-error">
+              <p class="error" id="budget-error"></p>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save trip details</button>
+              <p class="form-status" id="trip-status" role="status"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="stops-title">
+          <h2 id="stops-title">2. Itinerary</h2>
+          <form id="add-stop-form" class="add-stop">
+            <label for="add-destination">Add a destination</label>
+            <div class="inline-field">
+              <select id="add-destination" name="destination"></select>
+              <button class="btn btn-accent" type="submit" id="add-stop-button">Add stop</button>
+            </div>
+          </form>
+          <ol id="itinerary-list" class="itinerary-list" aria-live="polite"></ol>
+        </section>
+      </div>
+
+      <aside class="panel summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Live summary</h2>
+        <div id="planner-summary"></div>
+        <a class="btn btn-primary btn-block" href="budget.html">Open budget calculator</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Shqipëria Ime</p>
+        <p>Plan your trip around Albania: find destinations, build an itinerary and estimate the cost.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-title">Pages</h2>
+        <ul>
+          <li><a href="planner.html">Trip planner</a></li>
+          <li><a href="budget.html">Budget</a></li>
+          <li><a href="about.html">About & Contact</a></li>
+          <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">About this project</h2>
+        <p>ISTE-140 Web &amp; Mobile I final project, Fall 2026. Prices are estimates for planning only, no real bookings are made.</p>
+        
+      </div>
+    </div>
+    <p class="container copyright">&copy; 2026 Shqipëria Ime · Rubin Shatku &amp; Kujtim Alimehmeti</p>
+  </footer>
+
+  <div id="message" class="toast" role="status"></div>
+</body>
+</html>
