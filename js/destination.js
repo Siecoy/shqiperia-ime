@@ -64,7 +64,9 @@ function displayDetails() {
         <p class="cost-example">Example: 2 travelers, 2 nights =
           <strong>${formatPrice(destination.getAccommodationCost(2, 2))}</strong> accommodation (1 room).</p>
         <div class="detail-actions">
+          <button type="button" class="btn btn-primary" id="trip-btn"></button>
           <button type="button" class="btn btn-outline" id="fav-btn"></button>
+          <a href="planner.html">Go to trip planner</a>
         </div>
       </aside>
     </div>`;
@@ -82,6 +84,22 @@ function updateButtons() {
     favButton.textContent = "♡ Save to favorites";
   }
   favButton.setAttribute("aria-pressed", isFavorite(destination.id));
+
+  const tripButton = document.querySelector("#trip-btn");
+  if (isInTrip(destination.id)) {
+    tripButton.textContent = "Already in your trip";
+    tripButton.disabled = true;
+  } else {
+    tripButton.textContent = "+ Add to trip";
+    tripButton.disabled = false;
+  }
+}
+
+function isInTrip(id) {
+  const itinerary = JSON.parse(localStorage.getItem("itinerary")) || [];
+  return itinerary.some(function (stop) {
+    return stop.id === id;
+  });
 }
 
 function showImage(index) {
@@ -123,6 +141,14 @@ function addDetailListeners() {
     } else {
       showMessage("Removed from favorites");
     }
+  });
+
+  document.querySelector("#trip-btn").addEventListener("click", function () {
+    const itinerary = JSON.parse(localStorage.getItem("itinerary")) || [];
+    itinerary.push({ id: destination.id, nights: 3, activityIds: [] });
+    localStorage.setItem("itinerary", JSON.stringify(itinerary));
+    updateButtons();
+    showMessage(destination.name + " added to your trip (3 nights)");
   });
 }
 

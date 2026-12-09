@@ -26,7 +26,7 @@ function displayDestinations() {
     results.sort(function (a, b) { return a.pricePerNight - b.pricePerNight; });
   } else if (sortSelect.value === "price-desc") {
     results.sort(function (a, b) { return b.pricePerNight - a.pricePerNight; });
-    } else if (sortSelect.value === "name-asc") {
+  } else if (sortSelect.value === "name-asc") {
     results.sort(function (a, b) { return a.name.localeCompare(b.name); });
   } else if (sortSelect.value === "rating-asc") {
     results.sort(function (a, b) { return a.rating - b.rating; });
