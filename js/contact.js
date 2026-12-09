@@ -51,6 +51,9 @@ function validateTravelers() {
 
 function validateMessage() {
   const length = messageInput.value.trim().length;
+  if (length > 500){
+    return showError(messageInput,"Message is too long (max 500 characters).");
+  }
   if (length < 20) {
     return showError(messageInput, "Message is too short (" + length + "/20 characters).");
   }

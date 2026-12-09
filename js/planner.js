@@ -1,3 +1,50 @@
+const tripForm = document.querySelector("#trip-form");
+const startInput = document.querySelector("#start-date");
+const endInput = document.querySelector("#end-date");
+const travelersInput = document.querySelector("#travelers");
+const budgetInput = document.querySelector("#budget");
+const tripStatus = document.querySelector("#trip-status");
+
+startInput.value = trip.startDate;
+endInput.value = trip.endDate;
+travelersInput.value = trip.travelers;
+budgetInput.value = trip.budget;
+startInput.min = getToday();
+endInput.min = getToday();
+
+startInput.addEventListener("change", function () {
+  endInput.min = startInput.value;
+});
+
+tripForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const travelers = Number(travelersInput.value);
+  const budget = Number(budgetInput.value);
+  const errors = validateTrip(startInput.value, endInput.value, travelers, budget);
+
+  showError(startInput, errors.startDate);
+  showError(endInput, errors.endDate);
+  showError(travelersInput, errors.travelers);
+  showError(budgetInput, errors.budget);
+
+  if (!isTripValid(errors)) {
+    tripStatus.textContent = "Please fix the highlighted fields.";
+    tripStatus.className = "form-status fail";
+    return;
+  }
+
+  trip.startDate = startInput.value;
+  trip.endDate = endInput.value;
+  trip.travelers = travelers;
+  trip.budget = budget;
+  saveTrip();
+
+  tripStatus.textContent = "Saved: " + getTripNights() + " nights for " + travelers + " traveler(s).";
+  tripStatus.className = "form-status ok";
+  displaySummary();
+});
+
 const addStopForm = document.querySelector("#add-stop-form");
 const destinationSelect = document.querySelector("#add-destination");
 const addStopButton = document.querySelector("#add-stop-button");
@@ -129,16 +176,33 @@ itineraryList.addEventListener("change", function (event) {
 });
 
 function displaySummary() {
-  let nights = 0;
-  itinerary.forEach(function (stop) {
-    nights += stop.nights;
-  });
+  const result = calculateTrip();
+  const tripNights = getTripNights();
+  let messages = "";
+
+  if (tripNights === 0) {
+    messages += '<div class="alert alert-warning">Save your trip dates to compare nights.</div>';
+  } else if (result.nights !== tripNights) {
+    messages += `<div class="alert alert-warning">Your trip has ${tripNights} nights, but the stops add up to ${result.nights}.</div>`;
+  }
+
+  if (result.total > trip.budget) {
+    messages += `<div class="alert alert-danger" role="alert">⚠ Over budget by ${formatPrice(result.total - trip.budget)}.</div>`;
+  }
 
   summaryContainer.innerHTML = `
+    ${messages}
     <dl class="summary-list">
       <dt>Stops</dt><dd>${itinerary.length}</dd>
-      <dt>Nights planned</dt><dd>${nights}</dd>
-    </dl>`;
+      <dt>Nights planned</dt><dd>${result.nights}</dd>
+      <dt>Route distance</dt><dd>${result.km} km</dd>
+      <dt>Accommodation</dt><dd>${formatPrice(result.accommodation)}</dd>
+      <dt>Activities</dt><dd>${formatPrice(result.activities)}</dd>
+      <dt>Transport</dt><dd>${formatPrice(result.transport)}</dd>
+      <dt class="total">Total</dt><dd class="total">${formatPrice(result.total)}</dd>
+    </dl>
+    <label for="budget-meter">Budget used: ${formatPrice(result.total)} of ${formatPrice(trip.budget)}</label>
+    <meter id="budget-meter" min="0" max="${trip.budget}" low="${trip.budget * 0.75}" high="${trip.budget * 0.95}" optimum="0" value="${result.total}"></meter>`;
 }
 
 displayItinerary();

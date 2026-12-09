@@ -5,18 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About, FAQ and contact – Shqipëria Ime</title>
   <meta name="description" content="About the Shqipëria Ime travel planner, frequently asked questions and a contact form for trip inquiries.">
-  <meta name="theme-color" content="#0e5e6f">
+  <meta name="theme-color" content="#4a5d23">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/planner.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
   <script src="js/trip.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="planner.html">
+      <a class="brand" href="index.html">
         <img src="img/logo.svg" alt="" width="40" height="40">
         <span>Shqipëria <strong>Ime</strong></span>
       </a>
@@ -26,8 +30,11 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
         <li><a href="planner.html">Trip planner</a></li>
         <li><a href="budget.html">Budget</a></li>
+        <li><a href="favorites.html">Favorites <span class="badge" data-fav-count aria-label="saved favorites">0</span></a></li>
         <li><a href="about.html" aria-current="page">About & Contact</a></li>
         <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
         </ul>
@@ -72,7 +79,7 @@
 
       <section class="panel" aria-labelledby="contact-title">
         <h2 id="contact-title">Send us a trip inquiry</h2>
-        <form id="contact-form" class="form-stack">
+        <form id="contact-form" class="form-stack" novalidate>
           <div class="field">
             <label for="c-name">Full name</label>
             <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="c-name-error">
@@ -125,6 +132,28 @@
       </section>
     </div>
 
+    <section class="container section" id="credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Image credits</h2>
+      <p id="credits-text">Destination photos, two per destination:</p>
+      <ul class="credits-list">
+        <li>Berat: <a href="https://adventurealbania.com/berat-things-to-do/">Adventure Albania</a></li>
+        <li>Gjirokastër: <a href="https://albaniannight.com/visit-gjirokaster-in-one-day-a-full-itinerary-for-your-tirana-day-trip/">Albanian Night</a></li>
+        <li>Ksamil: <a href="https://en.wikipedia.org/wiki/Ksamil">Wikipedia / Wikimedia Commons</a></li>
+        <li>Sarandë (also home page photo): <a href="https://en.wikipedia.org/wiki/Sarand%C3%AB">Wikipedia / Wikimedia Commons</a></li>
+        <li>Shkodër: <a href="https://sq.wikipedia.org/wiki/Shkodra">Wikipedia / Wikimedia Commons</a></li>
+        <li>Himarë: <a href="https://en.wikipedia.org/wiki/Himar%C3%AB">Wikipedia / Wikimedia Commons</a></li>
+        <li>Llogara: <a href="https://en.wikipedia.org/wiki/Llogara_National_Park">Wikipedia / Wikimedia Commons</a></li>
+        <li>Korçë: <a href="https://sq.wikipedia.org/wiki/Kor%C3%A7a">Wikipedia / Wikimedia Commons</a></li>
+        <li>Pogradec: <a href="https://en.wikipedia.org/wiki/Pogradec">Wikipedia / Wikimedia Commons</a></li>
+        <li>Përmet: <a href="https://en.wikipedia.org/wiki/P%C3%ABrmet">Wikipedia / Wikimedia Commons</a></li>
+        <li>Tirana: <a href="https://en.wikipedia.org/wiki/Tirana">Wikipedia / Wikimedia Commons</a></li>
+        <li>Theth: <a href="https://en.wikipedia.org/wiki/Theth">Wikipedia / Wikimedia Commons</a></li>
+        <li>Valbona: <a href="https://en.wikipedia.org/wiki/Valbon%C3%AB">Wikipedia / Wikimedia Commons</a></li>
+        <li>Durrës: <a href="https://en.wikipedia.org/wiki/Durr%C3%ABs">Wikipedia / Wikimedia Commons</a></li>
+        <li>Vlorë: <a href="https://en.wikipedia.org/wiki/Vlor%C3%AB">Wikipedia / Wikimedia Commons</a></li>
+      </ul>
+      <p>The icons, the logo and the suitcase illustration were created for this project. Prices are estimates.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -136,16 +165,16 @@
       <nav aria-label="Footer navigation">
         <h2 class="footer-title">Pages</h2>
         <ul>
+          <li><a href="explore.html">Explore</a></li>
           <li><a href="planner.html">Trip planner</a></li>
-          <li><a href="budget.html">Budget</a></li>
-          <li><a href="about.html">About & Contact</a></li>
+          <li><a href="budget.html">Budget calculator</a></li>
           <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
         </ul>
       </nav>
       <div>
         <h2 class="footer-title">About this project</h2>
         <p>ISTE-140 Web &amp; Mobile I final project, Fall 2026. Prices are estimates for planning only, no real bookings are made.</p>
-        
+        <p><a href="about.html#credits">Image credits</a></p>
       </div>
     </div>
     <p class="container copyright">&copy; 2026 Shqipëria Ime · Rubin Shatku &amp; Kujtim Alimehmeti</p>

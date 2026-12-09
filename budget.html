@@ -5,18 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Budget calculator and trip summary – Shqipëria Ime</title>
   <meta name="description" content="Estimate accommodation, activities and transport costs for your Albania trip and compare them with your budget.">
-  <meta name="theme-color" content="#0e5e6f">
+  <meta name="theme-color" content="#4a5d23">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/planner.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
   <script src="js/trip.js" defer></script>
+  <script src="js/budget.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="planner.html">
+      <a class="brand" href="index.html">
         <img src="img/logo.svg" alt="" width="40" height="40">
         <span>Shqipëria <strong>Ime</strong></span>
       </a>
@@ -26,8 +30,11 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
         <li><a href="planner.html">Trip planner</a></li>
         <li><a href="budget.html" aria-current="page">Budget</a></li>
+        <li><a href="favorites.html">Favorites <span class="badge" data-fav-count aria-label="saved favorites">0</span></a></li>
         <li><a href="about.html">About & Contact</a></li>
         <li><a href="https://kujtim.webandmobile.site" class="nav-external">Travel blog <span aria-hidden="true">↗</span></a></li>
         </ul>
@@ -61,12 +68,12 @@
 
       <section class="panel" aria-labelledby="breakdown-title">
         <h2 id="breakdown-title">Cost breakdown</h2>
-        <div id="budget-breakdown" aria-live="polite"><p class="muted">The cost table appears here (v4).</p></div>
+        <div id="budget-breakdown" aria-live="polite"></div>
       </section>
 
       <section class="panel trip-summary" aria-labelledby="tripsum-title">
         <h2 id="tripsum-title">Trip summary</h2>
-        <div id="trip-summary"><p class="muted">Your summary appears here once you add stops.</p></div>
+        <div id="trip-summary"></div>
         <button type="button" class="btn btn-outline" id="print-btn">Print summary</button>
       </section>
     </div>
@@ -81,16 +88,16 @@
       <nav aria-label="Footer navigation">
         <h2 class="footer-title">Pages</h2>
         <ul>
+          <li><a href="explore.html">Explore</a></li>
           <li><a href="planner.html">Trip planner</a></li>
-          <li><a href="budget.html">Budget</a></li>
-          <li><a href="about.html">About & Contact</a></li>
+          <li><a href="budget.html">Budget calculator</a></li>
           <li><a href="https://kujtim.webandmobile.site">Travel blog</a></li>
         </ul>
       </nav>
       <div>
         <h2 class="footer-title">About this project</h2>
         <p>ISTE-140 Web &amp; Mobile I final project, Fall 2026. Prices are estimates for planning only, no real bookings are made.</p>
-        
+        <p><a href="about.html#credits">Image credits</a></p>
       </div>
     </div>
     <p class="container copyright">&copy; 2026 Shqipëria Ime · Rubin Shatku &amp; Kujtim Alimehmeti</p>

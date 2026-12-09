@@ -1,75 +1,119 @@
-const menuButton = document.querySelector(".nav-toggle");
-const siteNav = document.querySelector("#site-nav");
+let trip = JSON.parse(localStorage.getItem("trip")) || {
+  startDate: "",
+  endDate: "",
+  travelers: 2,
+  budget: 1000,
+  transport: "bus"
+};
 
-menuButton.addEventListener("click", function () {
-  siteNav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", siteNav.classList.contains("open"));
-});
-
-function formatPrice(amount) {
-  return "€" + amount.toFixed(2);
+function saveTrip() {
+  localStorage.setItem("trip", JSON.stringify(trip));
 }
 
-function emptyStateHtml(title, text, buttonHtml) {
-  return `
-    <div class="empty-state">
-      <img src="img/icons/compass.svg" alt="" width="72" height="72">
-      <h3>${title}</h3>
-      <p>${text}</p>
-      ${buttonHtml}
-    </div>`;
+function getToday() {
+  return new Date().toISOString().slice(0, 10);
 }
 
-const messageBox = document.querySelector("#message");
-let messageTimer;
-
-function showMessage(text) {
-  messageBox.textContent = text;
-  messageBox.classList.add("show");
-  clearTimeout(messageTimer);
-  messageTimer = setTimeout(function () {
-    messageBox.classList.remove("show");
-  }, 2500);
-}
-
-function findDestination(id) {
-  return destinations.find(function (destination) {
-    return destination.id === id;
-  });
-}
-
-const destinations = [
-  {
-    id: "berat", name: "Berat", location: "Berat", region: "Central", category: "History",
-    lat: 40.7058, lng: 19.9522, pricePerNight: 35, rating: 4.8, bestSeason: "Apr–Oct",
-    description: "UNESCO town of a thousand windows.",
-    images: ["img/berat-1.webp", "img/berat-2.webp"], alts: ["Gorica bridge in Berat", "Houses of Mangalem"],
-    activities: [
-      { id: "berat-a1", name: "Berat Castle & Onufri Museum", pricePerPerson: 8, hours: 2 },
-      { id: "berat-a2", name: "Osumi Canyon rafting", pricePerPerson: 45, hours: 5 }
-    ]
-  },
-  {
-    id: "theth", name: "Theth", location: "Shkodër", region: "North", category: "Mountain",
-    lat: 42.3956, lng: 19.7744, pricePerNight: 30, rating: 4.9, bestSeason: "Jun–Sep",
-    description: "Mountain village in the Albanian Alps.",
-    images: ["img/theth-1.webp", "img/theth-2.webp"], alts: ["Church of Theth", "Grunas waterfall"],
-    activities: [
-      { id: "theth-a1", name: "Grunas waterfall hike", pricePerPerson: 0, hours: 3 },
-      { id: "theth-a3", name: "Guided Theth–Valbona pass", pricePerPerson: 40, hours: 8 }
-    ]
-  },
-  {
-    id: "ksamil", name: "Ksamil", location: "Sarandë", region: "Riviera", category: "Beach",
-    lat: 39.7700, lng: 20.0000, pricePerNight: 60, rating: 4.6, bestSeason: "Jun–Sep",
-    description: "Turquoise water and small islands.",
-    images: ["img/ksamil-1.webp", "img/ksamil-2.webp"], alts: ["Beach bar in Ksamil", "Ksamil islands"],
-    activities: [
-      { id: "ksamil-a1", name: "Boat trip to the islands", pricePerPerson: 15, hours: 3 },
-      { id: "ksamil-a2", name: "Snorkeling tour", pricePerPerson: 25, hours: 2 }
-    ]
+function getTripNights() {
+  if (trip.startDate === "" || trip.endDate === "") {
+    return 0;
   }
-];
+  const oneDay = 1000 * 60 * 60 * 24;
+  return Math.round((new Date(trip.endDate) - new Date(trip.startDate)) / oneDay);
+}
+
+function validateTrip(startDate, endDate, travelers, budget) {
+  const errors = { startDate: "", endDate: "", travelers: "", budget: "" };
+
+  if (startDate === "") {
+    errors.startDate = "Please choose an arrival date.";
+  } else if (startDate < getToday()) {
+    errors.startDate = "Arrival date cannot be in the past.";
+  }
+
+  if (endDate === "") {
+    errors.endDate = "Please choose a departure date.";
+  } else if (endDate <= startDate) {
+    errors.endDate = "Departure must be at least one day after arrival.";
+  }
+
+  if (!Number.isInteger(travelers) || travelers < 1 || travelers > 12) {
+    errors.travelers = "Travelers must be a whole number from 1 to 12.";
+  }
+
+  if (isNaN(budget) || budget < 50) {
+    errors.budget = "Budget must be at least €50.";
+  }
+
+  return errors;
+}
+
+function isTripValid(errors) {
+  return errors.startDate === "" && errors.endDate === "" && errors.travelers === "" && errors.budget === "";
+}
+
+function showError(input, message) {
+  document.querySelector("#" + input.id + "-error").textContent = message;
+  input.setAttribute("aria-invalid", message !== "");
+  return message === "";
+}
+
+function getAccommodationCost(destination, nights) {
+  const rooms = Math.ceil(trip.travelers / 2);
+  return destination.pricePerNight * nights * rooms;
+}
+
+function getActivityCost(destination, activityIds) {
+  let total = 0;
+  destination.activities.forEach(function (activity) {
+    if (activityIds.includes(activity.id)) {
+      total += activity.pricePerPerson * trip.travelers;
+    }
+  });
+  return total;
+}
+
+const tirana = { lat: 41.3275, lng: 19.8187 };
+
+function getDistance(placeA, placeB) {
+  const x = (placeB.lng - placeA.lng) * 84;
+  const y = (placeB.lat - placeA.lat) * 111;
+  return Math.sqrt(x * x + y * y) * 1.3;
+}
+
+function getTransportCost(km) {
+  const cars = Math.ceil(trip.travelers / 4);
+  if (trip.transport === "car") {
+    return km * 0.11 * cars;
+  }
+  if (trip.transport === "rental") {
+    return km * 0.11 * cars + 35 * (getTripNights() + 1) * cars;
+  }
+  return km * 0.05 * trip.travelers;
+}
+
+function calculateTrip() {
+  const result = { accommodation: 0, activities: 0, transport: 0, total: 0, km: 0, nights: 0 };
+  let previous = tirana;
+
+  itinerary.forEach(function (stop) {
+    const destination = findDestination(stop.id);
+    result.accommodation += getAccommodationCost(destination, stop.nights);
+    result.activities += getActivityCost(destination, stop.activityIds);
+    result.km += getDistance(previous, destination);
+    result.nights += stop.nights;
+    previous = destination;
+  });
+
+  if (itinerary.length > 0) {
+    result.km += getDistance(previous, tirana);
+  }
+
+  result.transport = getTransportCost(result.km);
+  result.total = result.accommodation + result.activities + result.transport;
+  result.km = Math.round(result.km);
+  return result;
+}
 
 class TripStop {
   constructor(id, nights) {
