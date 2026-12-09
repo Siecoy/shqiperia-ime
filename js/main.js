@@ -54,11 +54,11 @@ function updateFavoriteCount() {
 }
 
 function createCardHtml(destination) {
-const smallImage = destination.images[0].replace(".webp", "-400.webp");
+  const smallImage = destination.images[0].replace(".webp", "-400.webp");
   return `
     <article class="card">
       <div class="card-media">
-                <img src="${smallImage}" alt="${destination.alts[0]}" width="400" height="267" loading="lazy">
+        <img src="${smallImage}" alt="${destination.alts[0]}" width="400" height="267" loading="lazy">
       </div>
       <button type="button" class="icon-btn fav-button" data-id="${destination.id}" aria-pressed="${isFavorite(destination.id)}" aria-label="Save to favorites: ${destination.name}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6h.1c.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
