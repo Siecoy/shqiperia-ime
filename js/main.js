@@ -26,7 +26,14 @@ function emptyStateHtml(title, text, buttonHtml) {
     </div>`;
 }
 
-let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let favorites = [];
+
+try {
+  favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+} catch (error) {
+  console.warn("Saved favorites were broken, starting with an empty list.");
+  favorites = [];
+}
 
 function isFavorite(id) {
   return favorites.includes(id);
